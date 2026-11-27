@@ -94,6 +94,7 @@ function showArts(art){
     mostrador.innerHTML = ""; 
 
     art.forEach(p => {
+      
       if(faltaStock.checked){  
         //MUESTRA SOLO LOS ARTICULOS QUE NO HAY EN STOCK             
         if(p.stock < 0){

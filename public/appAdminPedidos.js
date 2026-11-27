@@ -88,7 +88,7 @@ let dataMail
 
 
 socket.on("busqueda-pedido-reponse", res => {
-  
+  console.log(res)
   
   if(res.length == 0){
     alert("NO HAY RESULTADOS");
@@ -736,11 +736,14 @@ function searchResultTable(res){
 }
 
 function printPagePreview(i, pedido, cliente){
- 
-  if(cliente.nombreApellido == "PEDIDO XL ENVIADO DESDE SERVER"){
+  console.log(i, pedido, cliente)
+  if(cliente.nombreApellido) {
+    if(cliente.nombreApellido == "PEDIDO XL ENVIADO DESDE SERVER"){
     printPagePreviewOld(pedido)
     return
   }
+  }
+  
   if(i){
     const rescate = document.getElementById("res-busqueda").value
     const res = JSON.parse(rescate)
