@@ -94,7 +94,7 @@ async function loadCateg(){
     await filtrar(["PF"], "flecos");
     await filtrar(["FL","FR"], "flores");
     await filtrar(["AH","AP","MQ","HE","HH","RC","RR","TE"], "herrajes");
-    await filtrar(["CS","TJ","MH","PA","PE"], "herramientas");
+    await filtrar(["RM", "CS","TJ","MH","PA","PE"], "herramientas");
     await filtrar(["HI","HI/HI8100","HI/HI0901","HI/HI9000"], "hilos");
     await filtrar(["AN","CA","HO","HC","PA","VS/INDUMENTARIA"], "indumentaria");
     await filtrar(["LA","AT"], "lanas");

@@ -164,7 +164,7 @@ async function loadCateg(query){
       }
       if(categ == "herramientas"){      
        //const result = await filtrar(["CS","TJ","MH","PA","PE","MH/manualidades"]);
-       const categFilter = ["CS","TJ","MH","PA","PE","MH/manualidades","CS/REGLAS", "RM","HI/hilo_chino"]
+       const categFilter = ["RM", "CS","TJ","MH","PA","PE","MH/manualidades","CS/REGLAS", "RM","HI/hilo_chino"]
        const result = arts.filter(element => categFilter.includes(element.categorias));
        if(result.length > 0){
         return { succes: true, result: result } 
