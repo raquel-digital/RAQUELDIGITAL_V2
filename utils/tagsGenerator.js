@@ -6,6 +6,7 @@
 
 const fs = require("fs");
 const store = require("../api/arts/store")
+const generarGZ = require("./generardorPreciosCHATGPT")
 
 async function loadCateg(){
     const allArts = await store.leer()
@@ -79,6 +80,8 @@ async function filtrar(arr, categ, artBase){
     
     fs.writeFileSync(`./public/system/categ/${categ}.json`, JSON.stringify(categArr[categ].sort(), null, 2));
     
+    generarGZ()//generamos archivo para que chat gpt lo pueda leer
+
     return
 }
 
