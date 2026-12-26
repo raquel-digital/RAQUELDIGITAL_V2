@@ -44,7 +44,31 @@ async function loadCateg(){
     await filtrar(["HC","VS","PA","VS/INDUMENTARIA"], "otros", artBase);
   
     delete require.cache[require.resolve("../public/system/dir/allArts.json")];
-    fs.writeFileSync("./public/system/dir/allArts.json", JSON.stringify(artBase, null, 2));  
+    const baseGoogle = artBase
+  .filter(el => el && el.imagendetalle)
+  .map(el => {
+    const doc = typeof el.toObject === "function" ? el.toObject() : el;
+    const { $__ , ...cleanDoc } = doc;
+
+    const categoria = Array.isArray(cleanDoc.categorias)
+      ? cleanDoc.categorias.join("/")
+      : String(cleanDoc.categorias || "");
+
+    const cleanCat = categoria.replace(/^\/+|\/+$/g, "");
+    const cleanImg = String(cleanDoc.imagendetalle || "").replace(/^\/+/, "");
+
+    return {
+      ...cleanDoc,
+      image_link: `https://raqueldigital.com/img/${cleanCat}/${cleanImg}`
+    };
+  });
+
+fs.writeFileSync(
+  "./public/system/dir/allArts.json",
+  JSON.stringify(baseGoogle, null, 2),
+  "utf8"
+);
+
   return  console.log("Categorias Cargadas")
 }
 
@@ -80,7 +104,7 @@ async function filtrar(arr, categ, artBase){
     
     fs.writeFileSync(`./public/system/categ/${categ}.json`, JSON.stringify(categArr[categ].sort(), null, 2));
     
-    generarGZ()//generamos archivo para que chat gpt lo pueda leer
+    //generarGZ()//generamos archivo para que chat gpt lo pueda leer
 
     return
 }

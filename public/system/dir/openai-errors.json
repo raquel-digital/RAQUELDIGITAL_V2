@@ -1,0 +1,21 @@
+[
+  {
+    "codigo": "RE0305",
+    "indice": 4603,
+    "url_generada": "https://raqueldigital.com/img/RE/RE0305-CARTA.jpg",
+    "imagen_generada": "https://raqueldigital.com/img/RE/RE0305-CARTA.jpg",
+    "errores": [
+      "description"
+    ]
+  },
+  {
+    "codigo": "LE6007-AZUL_FRANCIA",
+    "indice": 4654,
+    "url_generada": "https://raqueldigital.com/img/LE/LE6007-AZUL_FRANCIA.jpg",
+    "imagen_generada": "https://raqueldigital.com/img/LE/LE6007-AZUL_FRANCIA.jpg",
+    "errores": [
+      "title",
+      "description"
+    ]
+  }
+]
